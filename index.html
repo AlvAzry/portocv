@@ -1,0 +1,1285 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Muhammad Alvin Ajry — Portfolio</title>
+  <meta name="description" content="Portfolio profesional Muhammad Alvin Ajry — Fresh Graduate Teknik Elektro." />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ─── Design Tokens ─────────────────────────────────────────── */
+    :root {
+      --bg:          #0d1117;
+      --bg-card:     #141b24;
+      --bg-hover:    #1a2333;
+      --border:      rgba(255,255,255,0.07);
+      --border-acc:  rgba(196,160,100,0.35);
+      --gold:        #c4a064;
+      --gold-light:  #dfc090;
+      --cream:       #e8e0d0;
+      --muted:       #8a8f9a;
+      --white:       #f5f1eb;
+      --accent-red:  #c06060;
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-body:    'DM Sans', system-ui, sans-serif;
+      --radius:       4px;
+      --transition:   0.22s cubic-bezier(0.4,0,0.2,1);
+      --max-w:        780px;
+      --section-gap: 7rem;
+    }
+
+    /* ─── Reset & Base ──────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      background: var(--bg);
+      color: var(--cream);
+      font-family: var(--font-body);
+      font-weight: 300;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ─── Scrollbar ─────────────────────────────────────────────── */
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 2px; }
+
+    /* ─── Typography ────────────────────────────────────────────── */
+    h1, h2, h3, h4 {
+      font-family: var(--font-display);
+      font-weight: 400;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+    }
+
+    a { color: var(--gold); text-decoration: none; transition: color var(--transition); }
+    a:hover { color: var(--gold-light); }
+
+    p { line-height: 1.75; }
+
+    /* ─── Layout Helpers ────────────────────────────────────────── */
+    .container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    section {
+      padding: var(--section-gap) 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .section-label {
+      font-family: var(--font-body);
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 2.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .section-label::after {
+      content: '';
+      display: block;
+      height: 1px;
+      width: 3rem;
+      background: var(--gold);
+      opacity: 0.5;
+    }
+
+    .section-title {
+      font-size: clamp(1.9rem, 4vw, 2.6rem);
+      color: var(--white);
+      margin-bottom: 3rem;
+    }
+
+    /* ─── Navigation ────────────────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 1.1rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(13,17,23,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      transition: border-color var(--transition);
+    }
+
+    .nav-logo {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      color: var(--white);
+      letter-spacing: 0.04em;
+      font-weight: 400;
+    }
+    .nav-logo span { color: var(--gold); }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 400;
+    }
+    .nav-links a:hover { color: var(--cream); }
+
+    /* hamburger */
+    .nav-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+    .nav-toggle span {
+      display: block;
+      width: 22px; height: 1.5px;
+      background: var(--cream);
+      transition: var(--transition);
+    }
+
+    /* ─── Hero ──────────────────────────────────────────────────── */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      border-top: none;
+      position: relative;
+      overflow: hidden;
+      padding: 6rem 0 4rem;
+    }
+
+    /* geometric background accent */
+    #hero::before {
+      content: '';
+      position: absolute;
+      top: -120px; right: -120px;
+      width: 480px; height: 480px;
+      border: 1px solid var(--border-acc);
+      border-radius: 50%;
+      pointer-events: none;
+      opacity: 0.4;
+    }
+    #hero::after {
+      content: '';
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 280px; height: 280px;
+      border: 1px solid var(--border-acc);
+      border-radius: 50%;
+      pointer-events: none;
+      opacity: 0.25;
+    }
+
+    .hero-eyebrow {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.25rem;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.1s forwards;
+    }
+
+    .hero-name {
+      font-size: clamp(2.8rem, 7vw, 5rem);
+      color: var(--white);
+      margin-bottom: 1rem;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.25s forwards;
+    }
+    .hero-name em {
+      font-style: italic;
+      color: var(--gold-light);
+    }
+
+    .hero-title {
+      font-family: var(--font-body);
+      font-size: clamp(0.95rem, 2vw, 1.1rem);
+      font-weight: 300;
+      color: var(--muted);
+      margin-bottom: 0.5rem;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.38s forwards;
+    }
+
+    .hero-location {
+      font-size: 0.82rem;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+      margin-bottom: 2.5rem;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.48s forwards;
+    }
+    .hero-location::before {
+      content: '⌖  ';
+      color: var(--gold);
+    }
+
+    .hero-tagline {
+      max-width: 540px;
+      font-size: 1rem;
+      color: var(--cream);
+      opacity: 0;
+      animation: fadeUp 0.8s 0.58s forwards;
+      margin-bottom: 3rem;
+      border-left: 2px solid var(--gold);
+      padding-left: 1.25rem;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.7s forwards;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.75rem;
+      border-radius: var(--radius);
+      font-family: var(--font-body);
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: var(--transition);
+      border: 1px solid transparent;
+    }
+    .btn-primary {
+      background: var(--gold);
+      color: var(--bg);
+      border-color: var(--gold);
+    }
+    .btn-primary:hover {
+      background: var(--gold-light);
+      color: var(--bg);
+      border-color: var(--gold-light);
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--cream);
+      border-color: var(--border);
+    }
+    .btn-outline:hover {
+      background: var(--bg-hover);
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    /* ─── About ─────────────────────────────────────────────────── */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+    }
+    .about-text { font-size: 1rem; color: var(--cream); }
+    .about-text p + p { margin-top: 1rem; }
+
+    .about-meta { display: flex; flex-direction: column; gap: 1.5rem; }
+    .meta-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .meta-item:last-child { border-bottom: none; }
+    .meta-label {
+      font-size: 0.68rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 500;
+    }
+    .meta-value { font-size: 0.9rem; color: var(--cream); }
+
+    /* ─── Education ─────────────────────────────────────────────── */
+    .timeline { display: flex; flex-direction: column; gap: 0; }
+
+    .timeline-item {
+      position: relative;
+      padding: 0 0 2.5rem 2.25rem;
+      border-left: 1px solid var(--border);
+    }
+    .timeline-item:last-child { padding-bottom: 0; }
+
+    .timeline-dot {
+      position: absolute;
+      left: -5px; top: 6px;
+      width: 9px; height: 9px;
+      border-radius: 50%;
+      background: var(--gold);
+      border: 2px solid var(--bg);
+    }
+
+    .timeline-period {
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.35rem;
+    }
+
+    .timeline-school {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      color: var(--white);
+      margin-bottom: 0.2rem;
+    }
+
+    .timeline-degree {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 0.35rem;
+    }
+
+    .timeline-gpa {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      padding: 0.2rem 0.65rem;
+      border: 1px solid var(--border-acc);
+      border-radius: 2px;
+      color: var(--gold);
+    }
+
+    /* ─── Experience ────────────────────────────────────────────── */
+    .exp-list { display: flex; flex-direction: column; gap: 3rem; }
+
+    .exp-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem 2rem;
+      transition: border-color var(--transition), background var(--transition);
+    }
+    .exp-card:hover {
+      border-color: var(--border-acc);
+      background: var(--bg-hover);
+    }
+
+    .exp-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    .exp-org {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      color: var(--white);
+    }
+
+    .exp-role {
+      font-size: 0.82rem;
+      color: var(--gold);
+      letter-spacing: 0.06em;
+      margin-top: 0.15rem;
+    }
+
+    .exp-badge {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 0.3rem;
+      flex-shrink: 0;
+    }
+
+    .exp-period {
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .exp-type {
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.2rem 0.6rem;
+      border-radius: 2px;
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .exp-type.internship { border-color: rgba(196,160,100,0.3); color: var(--gold); }
+    .exp-type.staff { border-color: rgba(192,96,96,0.3); color: var(--accent-red); }
+    .exp-type.asisten { border-color: rgba(100,160,196,0.3); color: #64a0c4; }
+
+    .exp-duties {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+    .exp-duties li {
+      font-size: 0.875rem;
+      color: #9aa0ad;
+      padding-left: 1.25rem;
+      position: relative;
+      line-height: 1.65;
+    }
+    .exp-duties li::before {
+      content: '—';
+      position: absolute;
+      left: 0;
+      color: var(--gold);
+      opacity: 0.5;
+    }
+
+    /* ─── Organization ──────────────────────────────────────────── */
+    .org-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem 2rem;
+    }
+    .org-header { margin-bottom: 1.25rem; }
+    .org-name {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      color: var(--white);
+    }
+    .org-role {
+      font-size: 0.8rem;
+      color: var(--gold);
+      margin-top: 0.15rem;
+    }
+    .org-period {
+      font-size: 0.72rem;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+      margin-top: 0.2rem;
+    }
+
+    /* ─── Certificates ──────────────────────────────────────────── */
+    .cert-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 2.5rem;
+    }
+    .cert-filter-btn {
+      font-family: var(--font-body);
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      font-weight: 500;
+      padding: 0.4rem 1rem;
+      border-radius: 2px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .cert-filter-btn:hover,
+    .cert-filter-btn.active {
+      border-color: var(--gold);
+      color: var(--gold);
+      background: rgba(196,160,100,0.06);
+    }
+
+    .cert-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 1rem;
+    }
+
+    .cert-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.35rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      transition: border-color var(--transition), background var(--transition), transform var(--transition);
+    }
+    .cert-card:hover {
+      border-color: var(--border-acc);
+      background: var(--bg-hover);
+      transform: translateY(-2px);
+    }
+    .cert-card[data-hidden="true"] { display: none; }
+
+    .cert-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.5rem;
+    }
+
+    .cert-cat {
+      font-size: 0.62rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 0.18rem 0.55rem;
+      border-radius: 2px;
+    }
+    .cert-cat.pelatihan  { background: rgba(196,160,100,0.12); color: var(--gold); border: 1px solid rgba(196,160,100,0.3); }
+    .cert-cat.program    { background: rgba(100,160,196,0.1);  color: #64a0c4;     border: 1px solid rgba(100,160,196,0.3); }
+    .cert-cat.webinar    { background: rgba(140,192,140,0.1);  color: #8cc08c;     border: 1px solid rgba(140,192,140,0.3); }
+    .cert-cat.kursus     { background: rgba(192,140,100,0.1);  color: #c08c64;     border: 1px solid rgba(192,140,100,0.3); }
+    .cert-cat.kuliah-umum{ background: rgba(160,100,196,0.1);  color: #a064c4;     border: 1px solid rgba(160,100,196,0.3); }
+    .cert-cat.vokasi     { background: rgba(192,96,96,0.1);    color: var(--accent-red); border: 1px solid rgba(192,96,96,0.3); }
+
+    .cert-year {
+      font-size: 0.72rem;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+      flex-shrink: 0;
+    }
+
+    .cert-name {
+      font-size: 0.92rem;
+      color: var(--cream);
+      line-height: 1.5;
+      flex: 1;
+    }
+
+    .cert-issuer {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .cert-action {
+      align-self: flex-start;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      border: 1px solid rgba(196,160,100,0.35);
+      padding: 0.3rem 0.8rem;
+      border-radius: 2px;
+      transition: var(--transition);
+    }
+    .cert-action:hover {
+      background: rgba(196,160,100,0.1);
+      color: var(--gold-light);
+    }
+    .cert-action svg {
+      width: 10px; height: 10px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+    }
+
+    .cert-pending {
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    /* ─── Contact ───────────────────────────────────────────────── */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+    }
+    .contact-intro { font-size: 1rem; color: var(--cream); max-width: 380px; }
+    .contact-intro .big-title {
+      font-size: clamp(2rem,5vw,3.2rem);
+      color: var(--white);
+      margin-bottom: 1rem;
+    }
+    .contact-links {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      justify-content: center;
+    }
+    .contact-link-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem 1.25rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      transition: border-color var(--transition), background var(--transition);
+    }
+    .contact-link-item:hover {
+      border-color: var(--border-acc);
+      background: var(--bg-hover);
+    }
+    .contact-icon {
+      width: 36px; height: 36px;
+      border-radius: var(--radius);
+      background: rgba(196,160,100,0.1);
+      border: 1px solid var(--border-acc);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--gold);
+      font-size: 0.9rem;
+    }
+    .contact-info { flex: 1; }
+    .contact-info-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .contact-info-value {
+      font-size: 0.88rem;
+      color: var(--cream);
+      word-break: break-all;
+    }
+
+    /* ─── Footer ────────────────────────────────────────────────── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem 0;
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    /* ─── Animations ────────────────────────────────────────────── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ─── Responsive ────────────────────────────────────────────── */
+    @media (max-width: 700px) {
+      :root { --section-gap: 4.5rem; }
+
+      .nav-links { display: none; flex-direction: column; gap: 0; }
+      .nav-links.open {
+        display: flex;
+        position: absolute;
+        top: 100%; left: 0; right: 0;
+        background: rgba(13,17,23,0.97);
+        border-bottom: 1px solid var(--border);
+        padding: 1rem 1.5rem;
+      }
+      .nav-links.open li a { padding: 0.65rem 0; display: block; border-bottom: 1px solid var(--border); }
+      .nav-toggle { display: flex; }
+      nav { position: relative; }
+      nav.fixed-top { position: fixed; }
+
+      .about-grid  { grid-template-columns: 1fr; gap: 2rem; }
+      .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+
+      .exp-header { flex-direction: column; }
+      .exp-badge  { align-items: flex-start; }
+
+      .cert-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 500px) {
+      .hero-cta { flex-direction: column; }
+      .btn { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ─────────────────────────  NAV  ───────────────────────────── -->
+<nav id="navbar">
+  <span class="nav-logo">M. Alvin <span>Ajry</span></span>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#about"  onclick="closeMenu()">Tentang</a></li>
+    <li><a href="#edu"    onclick="closeMenu()">Pendidikan</a></li>
+    <li><a href="#exp"    onclick="closeMenu()">Pengalaman</a></li>
+    <li><a href="#org"    onclick="closeMenu()">Organisasi</a></li>
+    <li><a href="#certs"  onclick="closeMenu()">Sertifikat</a></li>
+    <li><a href="#contact"onclick="closeMenu()">Kontak</a></li>
+  </ul>
+  <button class="nav-toggle" id="navToggle" aria-label="Menu" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+
+<!-- ─────────────────────────  HERO  ──────────────────────────── -->
+<section id="hero">
+  <div class="container">
+    <p class="hero-eyebrow">Fresh Graduate · Teknik Elektro</p>
+    <h1 class="hero-name">Muhammad<br><em>Alvin Ajry</em></h1>
+    <p class="hero-title">Operasional · Administrasi Data · Pengembangan Web</p>
+    <p class="hero-location">Probolinggo, Jawa Timur, Indonesia</p>
+    <p class="hero-tagline">
+      Fresh graduate teknis dengan pengalaman di bidang operasional, administrasi data, 
+      dan pengembangan web. Terampil dalam mengelola data inventaris, memastikan target 
+      SLA tercapai, serta memimpin tim melalui manajemen proyek yang terstruktur.
+    </p>
+    <div class="hero-cta">
+      <a href="#exp" class="btn btn-primary">Lihat Pengalaman</a>
+      <a href="#contact" class="btn btn-outline">Hubungi Saya</a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ─────────────────────────  ABOUT  ─────────────────────────── -->
+<section id="about">
+  <div class="container">
+    <p class="section-label reveal">Tentang Saya</p>
+    <div class="about-grid reveal">
+      <div class="about-text">
+        <p>
+          Saya adalah fresh graduate Teknik Elektro dari Universitas Panca Marga, Probolinggo 
+          dengan IPK 3.78/4.00. Latar belakang saya mencakup pengalaman langsung di 
+          operasional logistik, asistensi dosen, dan pengembangan aplikasi web berbasis 
+          ReactJS dan NodeJS.
+        </p>
+        <p>
+          Saya terampil dalam mengelola dan merekonsiliasi data inventaris, menyusun laporan 
+          operasional, serta berkolaborasi dalam tim lintas fungsi dengan memanfaatkan 
+          version control (Git). Selain itu, saya aktif mengembangkan kompetensi kepemimpinan 
+          dan komunikasi melalui berbagai pelatihan profesional.
+        </p>
+        <p>
+          Literasi digital dan kemampuan komunikasi profesional menjadi fondasi saya untuk 
+          berkontribusi secara efektif di lingkungan kerja modern, baik kantor maupun produksi.
+        </p>
+      </div>
+      <div class="about-meta">
+        <div class="meta-item">
+          <span class="meta-label">Email</span>
+          <span class="meta-value"><a href="mailto:alfinazry791@gmail.com">alfinazry791@gmail.com</a></span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">WhatsApp</span>
+          <span class="meta-value"><a href="https://wa.me/6289522693572" target="_blank" rel="noopener">+62 895-2269-3572</a></span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Domisili</span>
+          <span class="meta-value">Jl. KY Sekar No.151, Kel. Kanigaran,<br>Kec. Kanigaran, Kota Probolinggo,<br>Jawa Timur, Indonesia</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Status</span>
+          <span class="meta-value">Freshgraduate · Open to Work</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ─────────────────────────  EDUCATION  ─────────────────────── -->
+<section id="edu">
+  <div class="container">
+    <p class="section-label reveal">Pendidikan</p>
+    <h2 class="section-title reveal">Riwayat Pendidikan</h2>
+
+    <div class="timeline">
+      <!-- UPM -->
+      <div class="timeline-item reveal">
+        <div class="timeline-dot"></div>
+        <p class="timeline-period">Agu 2021 – Nov 2025</p>
+        <h3 class="timeline-school">Universitas Panca Marga</h3>
+        <p class="timeline-degree">Strata 1 Teknik Elektro · Probolinggo, Jawa Timur</p>
+        <span class="timeline-gpa">IPK 3.78 / 4.00</span>
+        <a class="cert-action" style="margin-top:0.75rem" href="https://drive.google.com/file/d/1WsSJhCnZ6ZRHx-jLkq94K1fOhkTjkft6/view?usp=drive_link" target="_blank" rel="noopener">Lihat Ijazah / Transkrip <svg viewBox="0 0 12 12" style="width:10px;height:10px;stroke:currentColor;fill:none;stroke-width:2"><line x1="2" y1="10" x2="10" y2="2"/><polyline points="5 2 10 2 10 7"/></svg></a>
+      </div>
+
+      <!-- SMK -->
+      <div class="timeline-item reveal">
+        <div class="timeline-dot"></div>
+        <p class="timeline-period">Jul 2018 – Des 2021</p>
+        <h3 class="timeline-school">SMK Negeri 2 Probolinggo</h3>
+        <p class="timeline-degree">Teknik Komputer Jaringan · Probolinggo, Jawa Timur</p>
+        <span class="timeline-gpa">90.00 / 100.00</span>
+        <a class="cert-action" style="margin-top:0.75rem" href="https://drive.google.com/file/d/130LezFmn8oGNE1V26QdDL-658RJC31xL/view?usp=drive_link" target="_blank" rel="noopener">Lihat Ijazah <svg viewBox="0 0 12 12" style="width:10px;height:10px;stroke:currentColor;fill:none;stroke-width:2"><line x1="2" y1="10" x2="10" y2="2"/><polyline points="5 2 10 2 10 7"/></svg></a>
+      </div>
+
+      <!-- SMP -->
+      <div class="timeline-item reveal">
+        <div class="timeline-dot"></div>
+        <p class="timeline-period">Apr 2015 – Jun 2018</p>
+        <h3 class="timeline-school">SMP Negeri 7 Probolinggo</h3>
+        <p class="timeline-degree">Sekolah Menengah Pertama · Probolinggo, Jawa Timur</p>
+        <span class="timeline-gpa">79.00 / 100.00</span>
+        <a class="cert-action" style="margin-top:0.75rem" href="https://drive.google.com/file/d/1XHBaTolVhfRyHZnDuKWsl1fULI14BBuP/view?usp=drive_link" target="_blank" rel="noopener">Lihat Ijazah <svg viewBox="0 0 12 12" style="width:10px;height:10px;stroke:currentColor;fill:none;stroke-width:2"><line x1="2" y1="10" x2="10" y2="2"/><polyline points="5 2 10 2 10 7"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ─────────────────────────  EXPERIENCE  ─────────────────────── -->
+<section id="exp">
+  <div class="container">
+    <p class="section-label reveal">Pengalaman</p>
+    <h2 class="section-title reveal">Pengalaman Kerja &amp; Magang</h2>
+
+    <div class="exp-list">
+
+      <!-- PLAN Indonesia -->
+      <div class="exp-card reveal">
+        <div class="exp-header">
+          <div>
+            <p class="exp-org">PLAN Indonesia</p>
+            <p class="exp-role">Internship</p>
+          </div>
+          <div class="exp-badge">
+            <span class="exp-period">Des 2025 – Jan 2026</span>
+            <span class="exp-type internship">Magang · Surabaya, Jawa Timur</span>
+          </div>
+        </div>
+        <ul class="exp-duties">
+          <li>Membangun personal branding profesional dan portofolio digital yang kompetitif untuk meningkatkan daya tawar di pasar kerja industri modern.</li>
+          <li>Menerapkan kerangka berpikir kritis dalam manajemen proyek untuk mengoptimalkan pemecahan masalah secara terstruktur dan berorientasi pada hasil.</li>
+          <li>Mengembangkan kompetensi kepemimpinan melalui kesadaran diri (self-awareness) dan empati untuk meningkatkan kolaborasi tim di lingkungan kerja.</li>
+          <li>Menguasai strategi manajemen karir digital serta literasi finansial guna mendukung efisiensi operasional dan perencanaan hidup yang terarah.</li>
+          <li>Meningkatkan kemampuan komunikasi publik dan teknik wawancara kerja melalui pelatihan intensif Public Speaking dan Mock-Up Interview.</li>
+        </ul>
+      </div>
+
+      <!-- PT Amartha Manunggal Prima -->
+      <div class="exp-card reveal">
+        <div class="exp-header">
+          <div>
+            <p class="exp-org">PT Amartha Manunggal Prima</p>
+            <p class="exp-role">Staff Operasional</p>
+          </div>
+          <div class="exp-badge">
+            <span class="exp-period">Nov – Des 2025</span>
+            <span class="exp-type staff">Staf · Probolinggo, Jawa Timur</span>
+          </div>
+        </div>
+        <ul class="exp-duties">
+          <li>Mengelola proses loading dan unloading paket untuk memastikan kelancaran arus barang di gudang.</li>
+          <li>Memantau dan merekonsiliasi status paket (Terima, Retur, dan Pending) melalui sistem internal untuk menjaga akurasi data inventaris.</li>
+          <li>Mengoordinasikan jadwal pengiriman paket pelanggan secara harian guna memastikan target SLA (Service Level Agreement) pengiriman tercapai tepat waktu.</li>
+          <li>Menyusun laporan operasional harian (shift siang dan malam) terkait volume paket dan kendala lapangan untuk bahan evaluasi manajemen.</li>
+        </ul>
+      </div>
+
+      <!-- Asisten Dosen Pemrograman Dasar -->
+      <div class="exp-card reveal">
+        <div class="exp-header">
+          <div>
+            <p class="exp-org">Universitas Panca Marga</p>
+            <p class="exp-role">Asisten Dosen — Praktikum Pemrograman Dasar</p>
+          </div>
+          <div class="exp-badge">
+            <span class="exp-period">Jun – Jul 2024</span>
+            <span class="exp-type asisten">Asisten · Probolinggo, Jawa Timur</span>
+          </div>
+        </div>
+        <ul class="exp-duties">
+          <li>Membimbing lebih dari 15 mahasiswa dalam dasar-dasar pemrograman C/C++ dan teknik debugging.</li>
+          <li>Mengelola administrasi mahasiswa termasuk penilaian dan pelacakan kehadiran menggunakan Microsoft Excel.</li>
+          <li>Memberikan dukungan pemecahan masalah individual kepada mahasiswa.</li>
+          <li>Membantu dosen dalam menyiapkan materi lab dan tugas praktikum.</li>
+        </ul>
+      </div>
+
+      <!-- Infinite Learning -->
+      <div class="exp-card reveal">
+        <div class="exp-header">
+          <div>
+            <p class="exp-org">Infinite Learning Indonesia</p>
+            <p class="exp-role">Internship Web Development</p>
+          </div>
+          <div class="exp-badge">
+            <span class="exp-period">Feb – Jun 2024</span>
+            <span class="exp-type internship">Magang · Kota Batam, Kepulauan Riau</span>
+          </div>
+        </div>
+        <ul class="exp-duties">
+          <li>Mengembangkan aplikasi web responsif menggunakan ReactJS, HTML5, dan CSS3 untuk memastikan pengalaman pengguna yang optimal di berbagai perangkat.</li>
+          <li>Merancang dan mengimplementasikan arsitektur basis data menggunakan NodeJS untuk mendukung fungsionalitas sisi server yang efisien.</li>
+          <li>Berkolaborasi dalam tim lintas fungsi (4 anggota) dengan memanfaatkan Git sebagai kontrol versi untuk memastikan manajemen kode yang terorganisir dan minim konflik.</li>
+          <li>Mengintegrasikan sistem autentikasi pengguna dan validasi data yang ketat untuk menjamin keamanan serta integritas data aplikasi.</li>
+        </ul>
+      </div>
+
+      <!-- Asisten Dosen RPL -->
+      <div class="exp-card reveal">
+        <div class="exp-header">
+          <div>
+            <p class="exp-org">Universitas Panca Marga</p>
+            <p class="exp-role">Asisten Dosen — Praktikum RPL</p>
+          </div>
+          <div class="exp-badge">
+            <span class="exp-period">Nov – Des 2023</span>
+            <span class="exp-type asisten">Asisten · Probolinggo, Jawa Timur</span>
+          </div>
+        </div>
+        <ul class="exp-duties">
+          <li>Membimbing lebih dari 15 mahasiswa dalam menerapkan metodologi Agile/Waterfall pada proyek pengembangan.</li>
+          <li>Mengelola administrasi mahasiswa termasuk penilaian dan pelacakan kehadiran menggunakan Microsoft Excel.</li>
+          <li>Memberikan dukungan pemecahan masalah individual kepada mahasiswa.</li>
+          <li>Membantu dosen dalam menyiapkan materi lab dan tugas praktikum.</li>
+        </ul>
+      </div>
+
+      <!-- PC-DOC -->
+      <div class="exp-card reveal">
+        <div class="exp-header">
+          <div>
+            <p class="exp-org">PC-DOC Probolinggo</p>
+            <p class="exp-role">Internship Layanan Reparasi Komputer</p>
+          </div>
+          <div class="exp-badge">
+            <span class="exp-period">Mar – Jun 2020</span>
+            <span class="exp-type internship">Magang · Probolinggo, Jawa Timur</span>
+          </div>
+        </div>
+        <ul class="exp-duties">
+          <li>Membangun infrastruktur jaringan lokal (LAN) melalui perakitan kabel dan konfigurasi perangkat jaringan untuk memastikan konektivitas yang stabil.</li>
+          <li>Melakukan diagnosis dan perbaikan teknis pada masalah perangkat keras dan perangkat lunak guna meminimalkan downtime perangkat.</li>
+          <li>Menginstalasi dan mengonfigurasi sistem keamanan CCTV, termasuk pengaturan akses jarak jauh dan manajemen penyimpanan rekaman.</li>
+          <li>Memberikan layanan pemeliharaan preventif dan korektif untuk optimalisasi performa perangkat desktop serta laptop pelanggan.</li>
+        </ul>
+      </div>
+
+    </div><!-- /exp-list -->
+  </div>
+</section>
+
+
+<!-- ─────────────────────────  ORGANIZATION  ──────────────────── -->
+<section id="org">
+  <div class="container">
+    <p class="section-label reveal">Organisasi</p>
+    <h2 class="section-title reveal">Pengalaman Organisasi</h2>
+
+    <div class="org-card reveal">
+      <div class="org-header">
+        <h3 class="org-name">Palang Merah Remaja</h3>
+        <p class="org-role">Anggota Organisasi</p>
+        <p class="org-period">Jun 2018 – Jun 2019 · SMK Negeri 2 Probolinggo</p>
+      </div>
+      <ul class="exp-duties">
+        <li>Berpartisipasi dalam kegiatan bantuan sosial dan kemanusiaan di lingkungan sekolah.</li>
+        <li>Terlatih dalam tanggap pertolongan pertama, manajemen bencana, dan protokol darurat.</li>
+        <li>Memberikan bantuan langsung kepada anggota masyarakat yang membutuhkan selama acara berlangsung.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+
+<!-- ─────────────────────────  CERTIFICATES  ──────────────────── -->
+<section id="certs">
+  <div class="container">
+    <p class="section-label reveal">Dokumen &amp; Sertifikat</p>
+    <h2 class="section-title reveal">Sertifikat &amp; Dokumen Pendukung</h2>
+
+    <div class="cert-filters reveal" id="certFilters">
+      <button class="cert-filter-btn active" data-cat="all">Semua</button>
+      <button class="cert-filter-btn" data-cat="pelatihan">Pelatihan</button>
+      <button class="cert-filter-btn" data-cat="program">Program Studi</button>
+      <button class="cert-filter-btn" data-cat="webinar">Webinar</button>
+      <button class="cert-filter-btn" data-cat="kursus">Kursus</button>
+      <button class="cert-filter-btn" data-cat="kuliah-umum">Kuliah Umum</button>
+      <button class="cert-filter-btn" data-cat="vokasi">Vokasi</button>
+    </div>
+
+    <div class="cert-grid" id="certGrid">
+      <!-- Filled by JavaScript -->
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ─────────────────────────  CONTACT  ───────────────────────── -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="contact-intro reveal">
+        <h2 class="big-title section-title">Mari<br><em style="font-family:var(--font-display);font-style:italic;color:var(--gold-light)">Terhubung</em></h2>
+        <p>Terbuka untuk diskusi, peluang kerja, kolaborasi, atau sekadar sapa. Jangan ragu menghubungi saya melalui kanal di bawah ini.</p>
+      </div>
+      <div class="contact-links reveal">
+        <a href="mailto:alfinazry791@gmail.com" class="contact-link-item">
+          <div class="contact-icon">✉</div>
+          <div class="contact-info">
+            <p class="contact-info-label">Email</p>
+            <p class="contact-info-value">alfinazry791@gmail.com</p>
+          </div>
+        </a>
+        <a href="https://wa.me/6289522693572" target="_blank" rel="noopener" class="contact-link-item">
+          <div class="contact-icon">📱</div>
+          <div class="contact-info">
+            <p class="contact-info-label">WhatsApp</p>
+            <p class="contact-info-value">+62 895-2269-3572</p>
+          </div>
+        </a>
+        <div class="contact-link-item" style="cursor:default">
+          <div class="contact-icon">📍</div>
+          <div class="contact-info">
+            <p class="contact-info-label">Alamat</p>
+            <p class="contact-info-value">Jl. KY Sekar No.151, Kel. Kanigaran,<br>Kota Probolinggo, Jawa Timur</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ─────────────────────────  FOOTER  ────────────────────────── -->
+<footer>
+  <p>© 2025 Muhammad Alvin Ajry · Probolinggo, Jawa Timur</p>
+</footer>
+
+
+<!-- ─────────────────────────  SCRIPTS  ───────────────────────── -->
+<script>
+  /* ────────────────────────────────────────────────────────────
+     CERTIFICATE DATA
+     To update a link: find the item by name, change the `link`
+     field to the new Google Drive URL.
+     To add a certificate: copy an object and push to the array.
+     ──────────────────────────────────────────────────────────── */
+  const CERTIFICATES = [
+    {
+      name: "Kuliah Umum: Strategi Jual Produk Desa ke Pasar Internasional",
+      year: "2022",
+      category: "kuliah-umum",
+      issuer: "Universitas Panca Marga",
+      link: "https://drive.google.com/file/d/1ZONt1vzz9WAwRDcXlwUaLHNecV-gRI95/view?usp=sharing"
+    },
+    {
+      name: "Independent Study Program Batch 6 — Web Development",
+      year: "2024",
+      category: "program",
+      issuer: "Kemendikbud MSIB / Infinite Learning Indonesia",
+      link: "https://drive.google.com/file/d/1cVvLd3_j540xLIgKGvDhxRMvplWRKSqX/view?usp=sharing"
+    },
+    {
+      name: "Intro to Digital Marketing",
+      year: "2025",
+      category: "kursus",
+      issuer: "Mini Course",
+      link: "https://drive.google.com/file/d/1g2szKdCUvr2IF4uZPYJRVpZg0OjGG9js/view?usp=sharing"
+    },
+    {
+      name: "Electrifying the World with Power Electronics",
+      year: "2025",
+      category: "webinar",
+      issuer: "International Webinar",
+      link: "https://drive.google.com/file/d/1PlMFWIOqSM439RAg9dSkBhzh1wxLhrHc/view?usp=sharing"
+    },
+    {
+      name: "Completion in the Soft-skill Training and Mentoring (FYEP)",
+      year: "2025",
+      category: "pelatihan",
+      issuer: "PLAN Indonesia — FYEP",
+      link: "https://drive.google.com/file/d/1uZPM2KsKoSCcEZqF6bpZ0W7mzAtv-_3-/view?usp=drive_link"
+    },
+    {
+      name: "Building a Professional Persona Through a Compelling Portfolio",
+      year: "2025",
+      category: "pelatihan",
+      issuer: "PLAN Indonesia — FYEP",
+      link: "https://drive.google.com/file/d/1ddRwRvCWfN7a0PT39pF0_J2M7OsZKxb0/view?usp=drive_link"
+    },
+    {
+      name: "Critical Thinking: Strategies and Impact",
+      year: "2025",
+      category: "pelatihan",
+      issuer: "PLAN Indonesia — FYEP",
+      link: "https://drive.google.com/file/d/1Xs_rESrhIALCviEFAuxKec0rRc9KPO2R/view?usp=drive_link"
+    },
+    {
+      name: "Digital Literacy for Career Management",
+      year: "2025",
+      category: "pelatihan",
+      issuer: "PLAN Indonesia — FYEP",
+      link: "https://drive.google.com/file/d/1Kbi5TASrrFvxiqS3_XB6q0_y1tHLWrR6/view?usp=drive_link"
+    },
+    {
+      name: "Emotional Intelligence Through Mindfulness Practice",
+      year: "2025",
+      category: "pelatihan",
+      issuer: "PLAN Indonesia — FYEP",
+      link: "https://drive.google.com/file/d/1KRjOfD_ft1ffmDMKSy4g1-sOfjsd_zyp/view?usp=drive_link"
+    },
+    {
+      name: "Financial Literacy: Organizing Small Habits to Build Financial Health",
+      year: "2025",
+      category: "pelatihan",
+      issuer: "PLAN Indonesia — FYEP",
+      link: "https://drive.google.com/file/d/1kxoPN5Mo8szAwK_Pb_16TQ4zZYWCjKFO/view?usp=drive_link"
+    },
+    {
+      name: "Leadership: Learning from Experience, Growing Together",
+      year: "2025",
+      category: "pelatihan",
+      issuer: "PLAN Indonesia — FYEP",
+      link: "https://drive.google.com/file/d/1yVAJNK08AohFattmCDiM6M32rCybqYNn/view?usp=drive_link"
+    },
+    {
+      name: "Public Speaking With Empathy",
+      year: "2025",
+      category: "pelatihan",
+      issuer: "PLAN Indonesia — FYEP",
+      link: "https://drive.google.com/file/d/1xobvoOpDtitgZrHSWEKMYd8cprfaDUFp/view?usp=drive_link"
+    },
+    {
+      name: "Time Management: Developing Structured and Goal-Oriented Life Planning",
+      year: "2025",
+      category: "pelatihan",
+      issuer: "PLAN Indonesia — FYEP",
+      link: "https://drive.google.com/file/d/1xUoTNs5RusvKwfizJJrLkpHJy_xOGWjg/view?usp=drive_link"
+    },
+    {
+      name: "Understanding Project Management Process",
+      year: "2025",
+      category: "pelatihan",
+      issuer: "PLAN Indonesia — FYEP",
+      link: "https://drive.google.com/file/d/1bjAtDNNbOUWRalU_yg852Ih6ZfsuKu_D/view?usp=drive_link"
+    },
+    {
+      name: "Workshop: Mock-Up Job Interview",
+      year: "2025",
+      category: "pelatihan",
+      issuer: "PLAN Indonesia — YEP",
+      link: "https://drive.google.com/file/d/1YbJFejv1UAHGqlJWs0vXpkuvO3KmlXS9/view?usp=drive_link"
+    },
+    {
+      name: "Mengembangkan Basic Knowledge di Industri Perhotelan",
+      year: "2026",
+      category: "vokasi",
+      issuer: "BPVP Kemnaker",
+      link: "https://drive.google.com/file/d/1tJrf9NW3NM8xXAb12Yw47Ig0uLBczbsx/view?usp=sharing"
+    }
+  ];
+
+  /* Category label map */
+  const CAT_LABELS = {
+    "kuliah-umum": "Kuliah Umum",
+    "program":     "Program Studi",
+    "kursus":      "Kursus",
+    "webinar":     "Webinar",
+    "pelatihan":   "Pelatihan",
+    "vokasi":      "Vokasi"
+  };
+
+  /* External link SVG icon */
+  const ICON_EXT = `<svg viewBox="0 0 12 12"><line x1="2" y1="10" x2="10" y2="2"/><polyline points="5 2 10 2 10 7"/></svg>`;
+
+  /* Render certificate cards */
+  function renderCerts(filter = 'all') {
+    const grid = document.getElementById('certGrid');
+    grid.innerHTML = '';
+    CERTIFICATES.forEach(cert => {
+      const hidden = filter !== 'all' && cert.category !== filter;
+      const card = document.createElement('div');
+      card.className = 'cert-card';
+      if (hidden) card.dataset.hidden = 'true';
+
+      const actionHtml = cert.link
+        ? `<a class="cert-action" href="${cert.link}" target="_blank" rel="noopener">
+             Lihat Sertifikat ${ICON_EXT}
+           </a>`
+        : `<span class="cert-pending">Link akan segera tersedia</span>`;
+
+      card.innerHTML = `
+        <div class="cert-top">
+          <span class="cert-cat ${cert.category}">${CAT_LABELS[cert.category] || cert.category}</span>
+          <span class="cert-year">${cert.year}</span>
+        </div>
+        <p class="cert-name">${cert.name}</p>
+        <p class="cert-issuer">${cert.issuer}</p>
+        ${actionHtml}
+      `;
+      grid.appendChild(card);
+    });
+  }
+
+  /* Filter buttons */
+  document.getElementById('certFilters').addEventListener('click', function(e) {
+    const btn = e.target.closest('.cert-filter-btn');
+    if (!btn) return;
+    document.querySelectorAll('.cert-filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderCerts(btn.dataset.cat);
+  });
+
+  /* Init */
+  renderCerts();
+
+
+  /* ────────────────────────────────────────────────────────────
+     SCROLL REVEAL
+     ──────────────────────────────────────────────────────────── */
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  revealEls.forEach(el => observer.observe(el));
+
+
+  /* ────────────────────────────────────────────────────────────
+     NAV: scroll + mobile toggle
+     ──────────────────────────────────────────────────────────── */
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('fixed-top', window.scrollY > 60);
+  });
+
+  function toggleMenu() {
+    document.getElementById('navLinks').classList.toggle('open');
+  }
+  function closeMenu() {
+    document.getElementById('navLinks').classList.remove('open');
+  }
+</script>
+
+</body>
+</html>
